@@ -38,5 +38,5 @@ iDND % runs init.m, which adds this repo to the path
 ## Pitfalls
 
 - `iDND.fig` is a binary GUIDE layout whose callbacks live in `iDND.m`; renaming a callback in the `.m` breaks the GUI unless the `.fig` is re-saved in GUIDE.
-- `agm2015/fcnrunAGM.m` calls functions from this repo (`fcnintegratecrust`, `fcngetnonneutrinos`, `fcnmeanspectra`, `fcnGetAltitude`); keep their signatures backward compatible.
+- `agm2015/fcnrunAGM.m` calls `fcnGetAltitude` and `fcnPREM` from this repo (and `fcnintegratecrust`, `fcngetnonneutrinos`, `fcnmeanspectra` in a currently unused helper); keep their signatures backward compatible.
 - `PREM/fcnPREM.m` differs from `functions-matlab/PREM/fcnPREM.m`; MATLAB resolves by path order (`addpath` prepends, so the folder added last wins).
