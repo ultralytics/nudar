@@ -1,7 +1,7 @@
 % Ultralytics 🚀 AGPL-3.0 License - https://ultralytics.com/license
 
 function [X, status] = fcngetRRDB()
-%[~,~,X] = xlsread('IAEA PRIS April 2014.xls');  X=X(1:end,:);  save('IAEA PRIS April 2014.mat','X');
+%[~,~,X] = xlsread('IAEA PRIS April 2014.xls');  X=X(1:end,:);  save('IAEA PRIS April 2014.mat','X'); % codespell:ignore pris
 clc; startclock=clock;
 labels = {'Country','Sitename','Location','Status','Gross (MWe)','Thermal (MWt)','Mean Load Factor (%)','Current Load Factor (%)','lat','lng','alt (m)','IAEA url','Google Maps URL'};
 fprintf('%25s',labels{1},labels{2},labels{3},labels{4},labels{5},labels{6},labels{7},labels{8},labels{9},labels{10})
@@ -12,7 +12,7 @@ for i=1:n
     try
     urlstr = sprintf('https://nucleus.iaea.org/RRDB/RR/HeaderInfo.aspx?RId=%g',i);
     [s, status(i)] = urlread(urlstr,'Timeout',15);
-    if status(i)==0; fprintf('\nNothing found for PRIS entry %g...',i); continue; end; %skip bad urls
+    if status(i)==0; fprintf('\nNothing found for PRIS entry %g...',i); continue; end; %skip bad urls % codespell:ignore pris
     
     %COUNTRY CODE AND COUNTRY NAME
     t = '<option selected="selected" value="(..)">(.{2,30})</option>';

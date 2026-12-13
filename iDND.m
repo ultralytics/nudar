@@ -116,7 +116,7 @@ set(h.togglebuttonMCmode,'Value',0)
 set(h.uipanel4,'HighlightColor',[1 1 1]) %green MC stuff
 set(h.uipanel4,'ForegroundColor',[0 0 0]) %green MC stuff
 set(h.textMCrun,'String','0')
-assignin('base','hgui',h); evalin('base','handles.GUI=hgui; clear hgui;')
+assignin('base','hgui',h); evalin('base','handles.GUI=hgui; clear hgui;') % codespell:ignore assignin
 evalin('base',['flags.status.EstMenuEnergyCut=' num2str( strcmp(get(h.EstMenuEnergyCut,'Checked'),'on')) ';'])
 
 %UPDATE VARIABLES

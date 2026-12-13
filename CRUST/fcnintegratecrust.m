@@ -10,7 +10,7 @@ tic;
 
 cmPerkm = 100000;
 if ~d1.crustBrokenDownFlag;  fprintf('Breaking Down Crust... ')
-    nst1 = 2; %number subtiles along each dim
+    nst1 = 2; %number subtiles along each dim % codespell:ignore subtiles
     nst = nst1^3;
     a = 2; %gen 0 tile size (deg)
     

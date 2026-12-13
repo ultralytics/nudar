@@ -1,7 +1,7 @@
 % Ultralytics 🚀 AGPL-3.0 License - https://ultralytics.com/license
 
 function [X, status] = fcngetPRIS()
-%[~,~,X] = xlsread('IAEA PRIS April 2014.xls');  X=X(1:end,:);  save('IAEA PRIS April 2014.mat','X');
+%[~,~,X] = xlsread('IAEA PRIS April 2014.xls');  X=X(1:end,:);  save('IAEA PRIS April 2014.mat','X'); % codespell:ignore pris
 clc; startclock=clock;
 labels = {'Country','Sitename','Location','Status','Gross (MWe)','Thermal (MWt)','Mean Load Factor (%)','Current Load Factor (%)','lat','lng','alt (m)','IAEA url','Google Maps URL'};
 fprintf('%25s',labels{1},labels{2},labels{3},labels{4},labels{5},labels{6},labels{7},labels{8},labels{9},labels{10})
@@ -13,11 +13,11 @@ for i=1:n
     urlstr = sprintf('https://www.iaea.org/PRIS/CountryStatistics/ReactorDetails.aspx?current=%g',i);
     [s, status(i)] = urlread(urlstr,'Timeout',15);
     
-    if status(i)==0; fprintf('\nNothing found for PRIS entry %g...',i); continue; end; %skip bad urls
+    if status(i)==0; fprintf('\nNothing found for PRIS entry %g...',i); continue; end; %skip bad urls % codespell:ignore pris
     j=j+1;
     
     %COUNTRY CODE AND COUNTRY NAME    
-    t = '<a id="MainContent_litCaption" href="/PRIS/CountryStatistics/CountryDetails.aspx?current=(.+)"><font color="DarkGray">(.+)</font></a>';    t=regexpsafe(t,'?');
+    t = '<a id="MainContent_litCaption" href="/PRIS/CountryStatistics/CountryDetails.aspx?current=(.+)"><font color="DarkGray">(.+)</font></a>';    t=regexpsafe(t,'?'); % codespell:ignore pris
     c = regexp(s,t,'tokens');  c=c{1};  X(j,1)=c(1,1);  %d=c{1,2};
     d=upper( fcnISO3166(c(1,1)) );
     switch d
@@ -108,7 +108,7 @@ lla = llag2lla(llag);  X(:,12) = num2cell(lla(:,3),2);%meters above WGS84 ellips
 
 Y=X; %Y is for spreadsheet
 for i=1:size(X,1)
-    Y{i,13} = sprintf('=HYPERLINK("%s", "PRIS")',X{i,13});
+    Y{i,13} = sprintf('=HYPERLINK("%s", "PRIS")',X{i,13}); % codespell:ignore pris
     
     urlstr = sprintf('http://maps.google.com?q=%.6f,%.6f&t=k',X{i,10},X{i,11}); %https://moz.com/blog/everything-you-never-wanted-to-know-about-google-maps-parameters
     Y{i,14} = sprintf('=HYPERLINK("%s", "Map")',urlstr);
@@ -122,7 +122,7 @@ for i=1:size(X,1)
 end
 
 pname = cd;
-fname = ['IAEA PRIS ' datestr(now,'ddmmmyyyy')];  a=[pname filesep fname '.mat'];  fprintf('Writing ''%s''...\n',a)
+fname = ['IAEA PRIS ' datestr(now,'ddmmmyyyy')];  a=[pname filesep fname '.mat'];  fprintf('Writing ''%s''...\n',a) % codespell:ignore pris
 save(a,'X','Y','status'); 
 
 fprintf('%g reactors successfully read out in %.1fs...\n%g Google geocoding failures found.\n',j,etime(clock,startclock),sum(lla(:,1)==0))
