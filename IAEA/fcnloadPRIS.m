@@ -4,7 +4,7 @@ function [a, u] = fcnloadPRIS(fname)
 %a = all reactors
 %u = unique sites
 if nargin==0
-    fname = 'IAEA PRIS 07Oct2016.mat';
+    fname = 'IAEA PRIS 07Oct2016.mat'; % codespell:ignore pris
     %fname = 'IAEA RRDB 07Oct2016.mat';
 end
 load(fname)
